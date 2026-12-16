@@ -66,31 +66,22 @@ def grayscale(gambar):
 def operasi_tambahan(gray):
     """Blur rata-rata 3x3 dengan penanganan tepi metode clamp."""
     tinggi = len(gray)
-
     if tinggi == 0:
         return []
-
     lebar = len(gray[0])
-
     if lebar == 0:
         return [[] for _ in range(tinggi)]
-
     hasil = [
         [0 for _ in range(lebar)]
-        for _ in range(tinggi)
-    ]
-
+        for _ in range(tinggi)]
     for y in range(tinggi):
         for x in range(lebar):
             total = 0
-
             for dy in (-1, 0, 1):
                 yy = min(max(y + dy, 0), tinggi - 1)
-
                 for dx in (-1, 0, 1):
                     xx = min(max(x + dx, 0), lebar - 1)
                     total += gray[yy][xx]
-
             hasil[y][x] = total // 9
 
     return hasil
